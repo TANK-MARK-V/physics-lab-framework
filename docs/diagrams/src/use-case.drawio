@@ -1,6 +1,6 @@
 <mxfile host="65bd71144e">
     <diagram id="AtsJEz5I-s1q6stfb0Dj" name="Page-1">
-        <mxGraphModel dx="1357" dy="781" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+        <mxGraphModel dx="1632" dy="723" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" background="light-dark(#FFFFFF,#121212)" math="0" shadow="0">
             <root>
                 <mxCell id="0"/>
                 <mxCell id="1" parent="0"/>
@@ -14,7 +14,7 @@
                     <mxGeometry height="50" width="180" x="430" y="120" as="geometry"/>
                 </mxCell>
                 <mxCell id="Hu73huy59-V--Dqsp5RJ-64" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Выбрать лабораторную работу" vertex="1">
-                    <mxGeometry height="50" width="220" x="410" y="190" as="geometry"/>
+                    <mxGeometry height="50" width="220" x="450" y="200" as="geometry"/>
                 </mxCell>
                 <mxCell id="Hu73huy59-V--Dqsp5RJ-65" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Описать таблицы лабораторной работы" vertex="1">
                     <mxGeometry height="50" width="240" x="710" y="150" as="geometry"/>
