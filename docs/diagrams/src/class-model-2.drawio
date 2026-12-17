@@ -1,0 +1,61 @@
+<mxfile host="65bd71144e">
+    <diagram id="lhVdv09QxmTRn8bFGu0e" name="Page-1">
+        <mxGraphModel dx="1126" dy="499" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="qoWJE5g78VEALxse_oid-16" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;" value="BaseColumn&#xa;{abstract}&#xa;──────────&#xa;# name : std::string&#xa;# var : std::string&#xa;# precision : int&#xa;# data : std::vector&lt;double&gt;&#xa;- id : int&#xa;-{static} lastId : int&#xa;──────────&#xa;+ Get(index : std::size_t) : double&#xa;+ operator[](index : std::size_t) : double&#xa;+ SetData(data : std::vector&lt;double&gt;) : void&#xa;+ GetData() : const std::vector&lt;double&gt;&amp;&#xa;+ GetType() : std::string {abstract}&#xa;+ Describe() : std::string&#xa;+ Clone() : std::unique_ptr&lt;BaseColumn&gt; {abstract}&#xa;+ NeedsCalculation() : bool" vertex="1">
+                    <mxGeometry height="270" width="360" x="580" y="130" as="geometry"/>
+                </mxCell>
+                <mxCell id="qoWJE5g78VEALxse_oid-17" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;" value="InputColumn&#xa;──────────&#xa;+ GetType() : std::string&#xa;+ Describe() : std::string&#xa;+ Clone() : std::unique_ptr&lt;BaseColumn&gt;" vertex="1">
+                    <mxGeometry height="100" width="270" x="220" y="470" as="geometry"/>
+                </mxCell>
+                <mxCell id="qoWJE5g78VEALxse_oid-18" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;" value="ConstantColumn&#xa;──────────&#xa;- value : double&#xa;──────────&#xa;+ GetType() : std::string&#xa;+ Describe() : std::string&#xa;+ Clone() : std::unique_ptr&lt;BaseColumn&gt;" vertex="1">
+                    <mxGeometry height="120" width="270" x="520" y="470" as="geometry"/>
+                </mxCell>
+                <mxCell id="qoWJE5g78VEALxse_oid-19" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;" value="FormulaColumn&#xa;──────────&#xa;- formula : std::shared_ptr&lt;Formula&gt;&#xa;──────────&#xa;+ GetType() : std::string&#xa;+ Describe() : std::string&#xa;+ Clone() : std::unique_ptr&lt;BaseColumn&gt;&#xa;+ NeedsCalculation() : bool&#xa;+ Calculate(vars : std::map&lt;std::string,double&gt;) : void" vertex="1">
+                    <mxGeometry height="150" width="300" x="820" y="470" as="geometry"/>
+                </mxCell>
+                <mxCell id="qoWJE5g78VEALxse_oid-20" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=10;" value="Formula&#xa;──────────&#xa;- id : int&#xa;- expression : std::string&#xa;- vars : std::vector&lt;std::string&gt;&#xa;- postfix : std::vector&lt;Token&gt;&#xa;──────────&#xa;+ GetVars() : const std::vector&lt;std::string&gt;&amp;&#xa;+ Evaluate(vars : std::map&lt;std::string,double&gt;) : double&#xa;+ GetId() : int" vertex="1">
+                    <mxGeometry height="150" width="320" x="1180" y="130" as="geometry"/>
+                </mxCell>
+                <mxCell id="qoWJE5g78VEALxse_oid-21" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=10;" value="TableCalculator&#xa;──────────&#xa;- experiments : int&#xa;- readyCols : std::vector&lt;BaseColumn*&gt;&#xa;- pendingCols : std::vector&lt;BaseColumn*&gt;&#xa;- varsStates : std::map&lt;std::string,bool&gt;&#xa;- labConstants : std::map&lt;std::string,double&gt;&#xa;- tableConstants : std::map&lt;std::string,double&gt;&#xa;──────────&#xa;+ AddCol(col : BaseColumn*) : void&#xa;+ TryCalculate() : bool&#xa;- CanCalculate(col : BaseColumn*) : bool" vertex="1">
+                    <mxGeometry height="220" width="340" x="1180" y="350" as="geometry"/>
+                </mxCell>
+                <mxCell id="qoWJE5g78VEALxse_oid-22" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;" value="Table&#xa;──────────&#xa;... (домен, контекст) ...&#xa;+ Calculate(labConstants) : void" vertex="1">
+                    <mxGeometry height="100" width="260" x="220" y="210" as="geometry"/>
+                </mxCell>
+                <mxCell id="qoWJE5g78VEALxse_oid-23" parent="1" style="shape=note;whiteSpace=wrap;html=1;size=14;fillColor=#f5f5f5;strokeColor=#666666;fontSize=9;" value="lookup — кэш поиска по var (не владеет)" vertex="1">
+                    <mxGeometry height="40" width="220" x="220" y="330" as="geometry"/>
+                </mxCell>
+                <mxCell id="qoWJE5g78VEALxse_oid-24" edge="1" parent="1" source="qoWJE5g78VEALxse_oid-17" style="endArrow=block;endFill=0;html=1;" target="qoWJE5g78VEALxse_oid-16">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="qoWJE5g78VEALxse_oid-25" edge="1" parent="1" source="qoWJE5g78VEALxse_oid-18" style="endArrow=block;endFill=0;html=1;" target="qoWJE5g78VEALxse_oid-16">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="qoWJE5g78VEALxse_oid-26" edge="1" parent="1" source="qoWJE5g78VEALxse_oid-19" style="endArrow=block;endFill=0;html=1;" target="qoWJE5g78VEALxse_oid-16">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="qoWJE5g78VEALxse_oid-27" edge="1" parent="1" source="qoWJE5g78VEALxse_oid-22" style="endArrow=none;startArrow=diamond;startFill=1;html=1;fontSize=9;labelBackgroundColor=#ffffff;" target="qoWJE5g78VEALxse_oid-16" value="columns  1..*">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="350" y="210" as="sourcePoint"/>
+                        <mxPoint x="610" y="260" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="qoWJE5g78VEALxse_oid-28" edge="1" parent="1" source="qoWJE5g78VEALxse_oid-19" style="endArrow=open;html=1;fontSize=9;labelBackgroundColor=#ffffff;" target="qoWJE5g78VEALxse_oid-20" value="formula  1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="qoWJE5g78VEALxse_oid-29" edge="1" parent="1" source="qoWJE5g78VEALxse_oid-21" style="endArrow=open;html=1;fontSize=9;labelBackgroundColor=#ffffff;" target="qoWJE5g78VEALxse_oid-16" value="cols  0..*">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="qoWJE5g78VEALxse_oid-30" edge="1" parent="1" source="qoWJE5g78VEALxse_oid-22" style="endArrow=open;dashed=1;html=1;" target="qoWJE5g78VEALxse_oid-21">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="qoWJE5g78VEALxse_oid-31" edge="1" parent="1" source="qoWJE5g78VEALxse_oid-23" style="endArrow=none;dashed=1;html=1;" target="qoWJE5g78VEALxse_oid-22">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>

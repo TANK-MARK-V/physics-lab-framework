@@ -1,0 +1,70 @@
+<mxfile host="65bd71144e">
+    <diagram id="xhuc0i4VMPT_YCDbf925" name="Page-1">
+        <mxGraphModel dx="1941" dy="860" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="fjFvY2owsZn3_ALFcbu2-1" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=10;" value="LabMaster&#xa;{abstract}&#xa;──────────&#xa;# cur_path : std::string&#xa;# project_name : std::string&#xa;# labs : std::vector&lt;std::string&gt;&#xa;# storage : LabStorage&#xa;──────────&#xa;+ Run() : void&#xa;+ Greet() : void&#xa;+ Farewell() : void&#xa;+ ChooseProject() : bool {abstract}&#xa;+ LoadProject() : void&#xa;+ ShowLabs() : bool {abstract}&#xa;+ OpenSelectedLab() : void" vertex="1">
+                    <mxGeometry height="230" width="300" x="240" y="150" as="geometry"/>
+                </mxCell>
+                <mxCell id="fjFvY2owsZn3_ALFcbu2-2" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=10;" value="ConsoleLabMaster&#xa;──────────&#xa;+ ChooseProject() : bool&#xa;+ ShowLabs() : bool&#xa;+ Greet() : void&#xa;+ Farewell() : void" vertex="1">
+                    <mxGeometry height="120" width="260" x="240" y="430" as="geometry"/>
+                </mxCell>
+                <mxCell id="fjFvY2owsZn3_ALFcbu2-3" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=10;" value="ConsoleLabView&#xa;──────────&#xa;- lab : Lab*&#xa;──────────&#xa;+ Run() : void&#xa;+ BuildMenu() : void&#xa;+ SelectTable() : Table*&#xa;+ ShowResult() : void&#xa;+ InputData() : void&#xa;+ EditLab() : void" vertex="1">
+                    <mxGeometry height="150" width="250" x="240" y="600" as="geometry"/>
+                </mxCell>
+                <mxCell id="fjFvY2owsZn3_ALFcbu2-4" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=10;" value="LabStorage&#xa;──────────&#xa;- projectRoot : std::string&#xa;──────────&#xa;+ SaveLabConfig(lab : const Lab&amp;, path : std::string) : void&#xa;+ LoadLabConfig(path : std::string) : Lab&#xa;+ ExportLabReport(lab : const Lab&amp;, path : std::string) : void" vertex="1">
+                    <mxGeometry height="150" width="320" x="600" y="150" as="geometry"/>
+                </mxCell>
+                <mxCell id="fjFvY2owsZn3_ALFcbu2-5" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;" value="Lab&#xa;──────────&#xa;- name : std::string&#xa;- description : std::string&#xa;- tables : std::vector&lt;Table&gt;&#xa;- constants : std::map&lt;std::string,double&gt;&#xa;- formulas : std::vector&lt;std::shared_ptr&lt;Formula&gt;&gt;&#xa;- state : State&#xa;──────────&#xa;+ StartWork() : void&#xa;+ FinishWork() : void&#xa;+ Sign() : void&#xa;+ Unlock() : void&#xa;+ RunCalculations() : void&#xa;+ GetTable(name : std::string) : Table*&#xa;+ GetState() : State" vertex="1">
+                    <mxGeometry height="230" width="320" x="600" y="370" as="geometry"/>
+                </mxCell>
+                <mxCell id="fjFvY2owsZn3_ALFcbu2-6" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;" value="Table&#xa;──────────&#xa;- name : std::string&#xa;- experiments : int&#xa;- columns : std::list&lt;std::unique_ptr&lt;BaseColumn&gt;&gt;&#xa;- lookup : std::map&lt;std::string,BaseColumn*&gt;&#xa;- constants : std::map&lt;std::string,double&gt;&#xa;- state : State&#xa;──────────&#xa;+ CreateInputColumn(...) : void&#xa;+ CreateConstantColumn(...) : void&#xa;+ CreateFormulaColumn(...) : void&#xa;+ InsertColumnAt(index,col) : void&#xa;+ SetColumnData(var,data) : void&#xa;+ FindColumn(var) : BaseColumn*&#xa;+ FindColumn(id) : BaseColumn*&#xa;+ Calculate(labConstants) : void&#xa;+ StartWork() / FinishWork() / Sign() / Unlock() : void&#xa;+ begin() / end()" vertex="1">
+                    <mxGeometry height="250" width="340" x="980" y="370" as="geometry"/>
+                </mxCell>
+                <mxCell id="fjFvY2owsZn3_ALFcbu2-7" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=10;" value="Formula&#xa;──────────&#xa;- id : int&#xa;- expression : std::string&#xa;- vars : std::vector&lt;std::string&gt;&#xa;- postfix : std::vector&lt;Token&gt;&#xa;──────────&#xa;+ GetVars() : const std::vector&lt;std::string&gt;&amp;&#xa;+ Evaluate(vars : std::map&lt;std::string,double&gt;) : double&#xa;+ GetId() : int" vertex="1">
+                    <mxGeometry height="150" width="320" x="600" y="670" as="geometry"/>
+                </mxCell>
+                <mxCell id="fjFvY2owsZn3_ALFcbu2-8" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=10;" value="«utility» FormulaParser&#xa;──────────&#xa;+{static} Parse(expr : std::string, available : AvailableVars) : Formula&#xa;+{static} CheckVars(vars : std::vector&lt;std::string&gt;, available : AvailableVars) : bool" vertex="1">
+                    <mxGeometry height="90" width="340" x="980" y="670" as="geometry"/>
+                </mxCell>
+                <mxCell id="fjFvY2owsZn3_ALFcbu2-9" parent="1" style="shape=note;whiteSpace=wrap;html=1;size=14;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=9;" value="{все переменные существуют в availableVars}" vertex="1">
+                    <mxGeometry height="40" width="240" x="980" y="790" as="geometry"/>
+                </mxCell>
+                <mxCell id="fjFvY2owsZn3_ALFcbu2-10" parent="1" style="shape=note;whiteSpace=wrap;html=1;size=14;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=9;" value="{изменение данных только в состоянии Editing}" vertex="1">
+                    <mxGeometry height="40" width="220" x="1340" y="470" as="geometry"/>
+                </mxCell>
+                <mxCell id="fjFvY2owsZn3_ALFcbu2-11" edge="1" parent="1" source="fjFvY2owsZn3_ALFcbu2-2" style="endArrow=block;endFill=0;html=1;" target="fjFvY2owsZn3_ALFcbu2-1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="fjFvY2owsZn3_ALFcbu2-12" edge="1" parent="1" source="fjFvY2owsZn3_ALFcbu2-1" style="endArrow=none;startArrow=diamond;startFill=1;html=1;fontSize=9;" target="fjFvY2owsZn3_ALFcbu2-4" value="1  storage  1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="fjFvY2owsZn3_ALFcbu2-13" edge="1" parent="1" source="fjFvY2owsZn3_ALFcbu2-1" style="endArrow=open;html=1;fontSize=9;" target="fjFvY2owsZn3_ALFcbu2-5" value="1  labs  0..*">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="fjFvY2owsZn3_ALFcbu2-14" edge="1" parent="1" source="fjFvY2owsZn3_ALFcbu2-3" style="endArrow=open;html=1;fontSize=9;" target="fjFvY2owsZn3_ALFcbu2-5" value="1  lab  1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="fjFvY2owsZn3_ALFcbu2-15" edge="1" parent="1" source="fjFvY2owsZn3_ALFcbu2-5" style="endArrow=none;startArrow=diamond;startFill=1;html=1;fontSize=9;" target="fjFvY2owsZn3_ALFcbu2-6" value="1  tables  0..*">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="fjFvY2owsZn3_ALFcbu2-16" edge="1" parent="1" source="fjFvY2owsZn3_ALFcbu2-5" style="endArrow=none;startArrow=diamond;startFill=1;html=1;fontSize=9;" target="fjFvY2owsZn3_ALFcbu2-7" value="1  formulas  0..*">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="fjFvY2owsZn3_ALFcbu2-17" edge="1" parent="1" source="fjFvY2owsZn3_ALFcbu2-5" style="endArrow=open;dashed=1;html=1;" target="fjFvY2owsZn3_ALFcbu2-8">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="fjFvY2owsZn3_ALFcbu2-18" edge="1" parent="1" source="fjFvY2owsZn3_ALFcbu2-2" style="endArrow=open;dashed=1;html=1;" target="fjFvY2owsZn3_ALFcbu2-3">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="fjFvY2owsZn3_ALFcbu2-19" edge="1" parent="1" source="fjFvY2owsZn3_ALFcbu2-9" style="endArrow=none;dashed=1;html=1;" target="fjFvY2owsZn3_ALFcbu2-8">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="fjFvY2owsZn3_ALFcbu2-20" edge="1" parent="1" source="fjFvY2owsZn3_ALFcbu2-10" style="endArrow=none;dashed=1;html=1;" target="fjFvY2owsZn3_ALFcbu2-6">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>
