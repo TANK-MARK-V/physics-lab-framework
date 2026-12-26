@@ -1,37 +1,30 @@
 #pragma once
 
-#include <string>
-#include <vector>
-#include <map>
-#include <list>
+#include "../columns/base_column.hpp"
+#include "../columns/formula_column.hpp"
 
 namespace lab_comps {
 
-class BaseColumn;
+class Table;
 
-// std::vector используется для хранения указателей на колонки. 
-// Быстрый доступ по индексу и добавление в конец.
 class TableCalculator {
-private:
-    int m_experiments;
-    std::vector<BaseColumn*> m_readyCols;   // Вектор для готовых
-    std::vector<BaseColumn*> m_pendingCols; // Вектор для ожидающих
+    friend class Table;
+    std::size_t m_experiments;
+    std::vector<BaseColumn*> m_readyCols;
+    std::vector<FormulaColumn*> m_pendingCols;
     std::map<std::string, bool> m_varsStates;
+    std::map<std::string, BaseColumn*> m_sources;
+    Values m_constants;
+    bool m_fromTable = false;
+
+    bool CanCalculate(const FormulaColumn& col) const;
+    void Compute(FormulaColumn& col);
 
 public:
-    TableCalculator() = delete;
-    TableCalculator(int experiments);
-    ~TableCalculator();
-
-        // Геттеры для демонстрации использования вектора
-    [[nodiscard]] std::size_t GetReadyCount() const { return m_readyCols.size(); }
-    [[nodiscard]] std::size_t GetPendingCount() const { return m_pendingCols.size(); }
-
+    explicit TableCalculator(int experiments, Values labConstants = {},
+                             const Values& tableConstants = {});
     void AddCol(BaseColumn* col);
     bool TryCalculate();
-
-private:
-    bool CanCalculate(BaseColumn* col) const;
 };
 
 } // namespace lab_comps
