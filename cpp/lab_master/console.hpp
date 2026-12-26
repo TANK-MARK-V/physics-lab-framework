@@ -1,6 +1,6 @@
 #pragma once
 
-#include "../formula.hpp"
+#include "../formula/formula.hpp"
 #include "../lab.hpp"
 #include "../table/table.hpp"
 

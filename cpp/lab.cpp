@@ -1,5 +1,6 @@
 #include "lab.hpp"
 #include "validation.hpp"
+#include "formula/formula_parser.hpp"
 
 #include <algorithm>
 #include <utility>

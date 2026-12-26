@@ -1,7 +1,7 @@
 #pragma once
 
 #include "../exceptions.hpp"
-#include "../formula.hpp"
+#include "../formula/formula.hpp"
 #include "../validation.hpp"
 
 #include <atomic>
