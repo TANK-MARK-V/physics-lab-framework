@@ -1,54 +1,36 @@
 package columns;
-import java.util.HashMap;
+
 import java.util.Map;
-import java.util.function.Function;
+import formula.Formula;
+import table.Table;
 
-public class FormulaColumn extends BaseColumn implements Calculable {
-    // Заменили стратегию на Function
-    private Function<Map<String, Double>, Double> calculator;
-    private boolean isCalculated = false;
+public final class FormulaColumn extends BaseColumn {
+    private Formula formula;
 
-    public FormulaColumn(String name, String var, int precision, Function<Map<String, Double>, Double> calculator) {
-        super(name, var, precision);
-        this.calculator = calculator;
-        System.out.println("[FormulaColumn] Создана");
+    public FormulaColumn(String name, String var, int digits, Formula formula) {
+        super(name, var, digits);
+        setFormula(null, formula);
     }
 
-    @Override
-    public String getType() {
-        return "Formula";
+    public String getType() { return "formula"; }
+    public String describe() { return super.describe() + " = " + formula.getExpression(); }
+    public boolean needsCalculation() { return true; }
+    public Formula getFormula() { return formula; }
+
+    public void setFormula(Table.Access key, Formula f) {
+        requireAccess(key);
+        if (f == null) throw new IllegalArgumentException("Формула не выбрана.");
+        formula = f;
     }
 
-    @Override
-    public String describe() {
-        return "Формула: " + name + " (лямбда)";
+    public FormulaColumn clone() {
+        FormulaColumn copy = new FormulaColumn(getName(), getVar(), getPrecision(), formula);
+        copy.setData(getData());
+        return copy;
     }
 
-    @Override
-    public BaseColumn clone() {
-        return new FormulaColumn(this.name, this.var, this.precision, this.calculator);
-    }
-
-    // Смена поведения
-    public void setCalculator(Function<Map<String, Double>, Double> calculator) {
-        this.calculator = calculator;
-        System.out.println("[FormulaColumn] Поведение изменено для " + name);
-    }
-
-    @Override
-    public void calculate() {
-        if (calculator == null) {
-            System.out.println("[FormulaColumn] Ошибка: нет поведения для " + name);
-            return;
-        }
-        Map<String, Double> vars = new HashMap<>();
-        double result = calculator.apply(vars);
-        isCalculated = true;
-        System.out.println("[FormulaColumn] " + name + " = " + result);
-    }
-
-    @Override
-    public boolean isCalculated() {
-        return isCalculated;
+    public void calculate(Map<String, Double> vars) {
+        requireAccess(null);
+        append(formula.evaluate(vars));
     }
 }

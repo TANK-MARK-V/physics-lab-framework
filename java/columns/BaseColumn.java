@@ -1,69 +1,76 @@
 package columns;
-import exceptions.InvalidPrecisionException;
 
-public abstract class BaseColumn implements Comparable<BaseColumn> {
-    // package-private (доступ в пределах пакета) — аналог дружественной функции
-    String name; 
-    protected String var;
-    protected int precision;
-    protected double[] data;
+import java.util.*;
+import java.util.concurrent.atomic.AtomicInteger;
+import lab.Validation;
+import lab.Exceptions.InvalidStateTransitionError;
+import table.Table;
 
-    // Статические члены (одно поле на весь класс)
-    private static int lastId = 0;
+public abstract class BaseColumn {
+    private static final AtomicInteger lastId = new AtomicInteger();
+    private final int id = lastId.incrementAndGet();
+    private final String var;
+    private String name;
+    private int precision;
+    private List<Double> data = new ArrayList<>();
+    private Table.Access owner;
 
-    // Статический метод
-    public static int nextId() {
-        return ++lastId;
-    }
-
-    // Уникальный ID для каждого объекта
-    private final int id;
-
-    public BaseColumn(String name, String var, int precision) {
-        this.id = nextId(); // Генерируем ID через статический метод
-        this.name = name;
+    protected BaseColumn(String name, String var, int precision) {
+        Validation.variable(var);
         this.var = var;
-        this.precision = checkPrecision(precision); // Может бросить исключение
-        System.out.println("[BaseColumn] Создана: " + name + " (ID: " + id + ")");
+        setName(name);
+        setPrecision(precision);
     }
 
-    protected int checkPrecision(int precision) {
-        if (precision < 0) {
-            throw new InvalidPrecisionException(precision); // Бросаем исключение
-        }
-        return precision;
-    }
-
-    // Геттеры
+    public abstract String getType();
+    public abstract BaseColumn clone();
+    public boolean needsCalculation() { return false; }
+    public String describe() { return var + " (" + name + ")"; }
+    @Override public String toString() { return describe(); }
     public int getId() { return id; }
     public String getName() { return name; }
     public String getVar() { return var; }
     public int getPrecision() { return precision; }
-    public double[] getData() { return data; }
-    public void setData(double[] data) { this.data = data; }
+    public List<Double> getData() { return Collections.unmodifiableList(data); }
+    public double get(int index) { return data.get(index); }
 
-    // Абстрактные методы — каждый наследник реализует по-своему
-    public abstract String getType();
-    public abstract BaseColumn clone();
-
-    // Обычный виртуальный метод (в Java все методы виртуальны по умолчанию)
-    public String describe() {
-        return var + " (" + name + ")";
+    // Ключ изменения привязанной колонки есть только у её таблицы.
+    protected final void requireAccess(Table.Access key) {
+        if (owner != key)
+            throw new InvalidStateTransitionError("Изменяйте колонку через методы таблицы.");
     }
 
-    // final метод — запрещаем переопределять
-    public final String getFullInfo() {
-        return "ID=" + id + ", Type=" + getType() + ", Name=" + name;
+    public final void bind(Table.Access key) {
+        requireAccess(null);
+        owner = Objects.requireNonNull(key);
     }
 
-    // Реализация Comparable (сортировка по имени)
-    @Override
-    public int compareTo(BaseColumn other) {
-        return this.name.compareTo(other.name);
+    public void setData(List<Double> values) { replace(null, values); }
+
+    public final void replace(Table.Access key, List<Double> values) {
+        requireAccess(key);
+        for (double value : values) Validation.number(value);
+        data = new ArrayList<>(values);
     }
-    
-    @Override
-    public String toString() {
-        return describe(); // Аналог operator<<
+
+    protected final void append(double value) {
+        requireAccess(null);
+        data.add(Validation.number(value));
+    }
+
+    public void set(int index, double value) {
+        requireAccess(null);
+        data.set(index, Validation.number(value));
+    }
+
+    public void setName(String name) { edit(null, name, precision); }
+    public void setPrecision(int digits) { edit(null, name, digits); }
+
+    public final void edit(Table.Access key, String name, int digits) {
+        requireAccess(key);
+        Validation.name(name);
+        Validation.precision(digits);
+        this.name = name;
+        precision = digits;
     }
 }
