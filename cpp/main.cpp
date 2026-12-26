@@ -1,34 +1,31 @@
-#include "table/table.hpp"
-#include "table/table_calculator.hpp"
-#include "columns/base_column.hpp"
-#include "columns/input_column.hpp"
-#include "columns/formula_column.hpp"
-#include "columns/constant_column.hpp"
-#include "exceptions.hpp"
-#include "physical_quantity.hpp"
-#include "calculations.hpp"
-#include "demos/algorithms_demo.hpp"
-#include "demos/lambdas_demo.hpp"
-#include "calculation_result.hpp"
-
+#include "console.hpp"
 #include <iostream>
-#include <memory>
-#include <vector>
-#include <array>
-#include <span>
-#include <clocale>
-#include <cstdlib>
-#include <map>
-#include <functional>
 
-using namespace lab_comps;
+#ifdef _WIN32
+#ifndef NOMINMAX
+#define NOMINMAX
+#endif
+#include <windows.h>
+#endif
 
 int main() {
 #ifdef _WIN32
-    system("chcp 65001 > nul");
-#else
-    setlocale(LC_ALL, "ru_RU.UTF-8");
+    const auto input = GetConsoleCP();
+    const auto output = GetConsoleOutputCP();
+    SetConsoleCP(CP_UTF8);
+    SetConsoleOutputCP(CP_UTF8);
 #endif
-    std::cout << "Привет, physics-lab!";
-    return 0;
+    int status = 0;
+    try {
+        lab_comps::ConsoleLabMaster app;
+        app.Run();
+    } catch (const std::exception& e) {
+        std::cerr << "Ошибка приложения. " << e.what() << '\n';
+        status = 1;
+    }
+#ifdef _WIN32
+    if (input) SetConsoleCP(input);
+    if (output) SetConsoleOutputCP(output);
+#endif
+    return status;
 }
