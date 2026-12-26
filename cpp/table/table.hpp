@@ -10,6 +10,8 @@
 
 namespace lab_comps {
 
+enum class State { Editing, Working, Signed };
+
 class Table {
 private:
     std::string m_name;
