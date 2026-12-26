@@ -7,6 +7,7 @@
 #include <locale>
 #include <sstream>
 #include <stdexcept>
+#include <iomanip>
 
 #ifdef _WIN32
 #ifndef NOMINMAX
@@ -46,7 +47,7 @@ std::string ReadLine() {
     return line;
 }
 
-std::string Ask(const std::string& prompt, bool allowEmpty = false) {
+std::string Ask(const std::string& prompt, bool allowEmpty) {
     std::cout << prompt << " > " << std::flush;
     std::string text = ReadLine();
     const auto first = text.find_first_not_of(" \t\r\n");
@@ -135,7 +136,7 @@ int FormulaId(const Lab& lab) {
     return Number("Номер формулы", 1, std::numeric_limits<int>::max());
 }
 
-void ColumnList(const Table& table, bool inputOnly = false) {
+void ColumnList(const Table& table, bool inputOnly) {
     for (const auto& col : table.GetColumns()) {
         const auto type = col->GetType();
         if (inputOnly && type != "input") continue;
