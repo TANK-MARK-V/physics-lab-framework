@@ -1,7 +1,6 @@
 #pragma once
 
 #include "base_column.hpp"
-#include "icalculable.hpp"
 #include <memory>
 #include <functional>
 #include <map>
