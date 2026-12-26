@@ -1,5 +1,6 @@
 #pragma once
 
+#include "formula.hpp"
 #include "lab.hpp"
 #include "table.hpp"
 
