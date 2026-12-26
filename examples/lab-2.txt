@@ -1,0 +1,23 @@
+PHYSICS_LAB 1
+name "Математический маятник"
+description "Для малых углов отклонения определите период T и ускорение свободного падения g. Время t измерено для N колебаний."
+state working
+constants 1
+constant pi 3.141592653589793
+formulas 2
+formula 1 "t / N"
+formula 2 "4 * pi^2 * L / T^2"
+tables 1
+table "Серия измерений" 3 working
+constants 1
+constant N 10
+columns 4
+constant "Длина, м" L 2
+data 3 1 0.81 0.64
+input "Время, с" t 2
+data 3 20 18 16
+formula "Период, с" T 2 1
+data 0
+formula "Ускорение, м/с²" g 3 2
+data 0
+end
