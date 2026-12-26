@@ -1,67 +1,67 @@
 #pragma once
 
+#include "../exceptions.hpp"
+#include "../formula.hpp"
+#include "../validation.hpp"
+
+#include <atomic>
+#include <memory>
+#include <ostream>
 #include <string>
 #include <vector>
-#include <memory>
-#include <ostream> // Добавлено для std::ostream
-#include "../exceptions.hpp"
 
 namespace lab_comps {
 
 class BaseColumn {
+    friend class Table;
+    friend class TableCalculator;
+
+    inline static std::atomic<int> m_lastId{0};
+    const int m_id = ++m_lastId;
+    bool m_bound = false;
+
 protected:
-    std::string m_name;
-    std::string m_var;
+    void RequireDetached() const;
+    std::string m_name, m_var;
     int m_precision;
     std::vector<double> m_data;
-
-    // protected: нужен наследникам, но не внешнему коду
-    void ValidatePrecision() {
-        if (m_precision < 0) {
-            throw InvalidPrecisionError(m_precision); // Теперь бросаем исключение
-        }
-    }
-
-private:
-    static int m_lastId;  // Статический счётчик
-    int m_id{ 0 };
+    BaseColumn(const BaseColumn& other);
+    BaseColumn& operator=(const BaseColumn&) = delete;
 
 public:
-    BaseColumn() = delete;
     BaseColumn(std::string name, std::string var, int precision);
-    BaseColumn(const BaseColumn& other);            // копирование
-    BaseColumn(BaseColumn&& other) noexcept;        // перемещение
-    BaseColumn& operator=(const BaseColumn& other);
-    BaseColumn& operator=(BaseColumn&& other) noexcept;
-    virtual ~BaseColumn();                          // виртуальный
-
-    // Чисто виртуальный — разное поведение
+    virtual ~BaseColumn() = default;
     virtual std::string GetType() const = 0;
-
-    // Виртуальный с реализацией
-    virtual void Calculate();
     virtual std::string Describe() const;
-
-    // Клонирование
     virtual std::unique_ptr<BaseColumn> Clone() const = 0;
+    virtual bool NeedsCalculation() const { return false; }
 
-    // Статический метод
-    static int NextId() { return ++m_lastId; }
-
-    // Геттеры
-    [[nodiscard]] int GetId() const { return m_id; }
-    [[nodiscard]] const std::string& GetName() const { return m_name; }
-    [[nodiscard]] const std::string& GetVar() const { return m_var; }
-    [[nodiscard]] int GetPrecision() const { return m_precision; }
-    [[nodiscard]] const std::vector<double>& GetData() const { return m_data; }
-
-    void SetData(const std::vector<double>& data) { m_data = data; }
+    int GetId() const { return m_id; }
+    const std::string& GetName() const { return m_name; }
+    const std::string& GetVar() const { return m_var; }
+    int GetPrecision() const { return m_precision; }
+    const std::vector<double>& GetData() const { return m_data; }
+    double Get(std::size_t i) const { return m_data.at(i); }
+    void SetData(std::vector<double> data);
+    void SetName(const std::string& name);
     void SetPrecision(int precision);
-    void SetName(const std::string& name) { m_name = name; }
+
+    // Объект-заместитель не выдаёт наружу ссылку на изменяемую ячейку
+    // таблицы. Запись измерений проходит через Table::SetColumnData.
+    class Cell {
+        BaseColumn& m_column;
+        std::size_t m_index;
+    public:
+        Cell(BaseColumn& column, std::size_t i) : m_column(column), m_index(i) {}
+        operator double() const { return m_column.Get(m_index); }
+        Cell& operator=(double value);
+        Cell& operator=(const Cell& other) { return *this = static_cast<double>(other); }
+    };
+
+    double operator[](std::size_t i) const { return Get(i); }
+    Cell operator[](std::size_t i) { (void)m_data.at(i); return {*this, i}; }
 };
 
-// Свободная функция для вывода любой колонки в поток.
-// Внутри вызывает виртуальный Describe(), поэтому выведется описание нужного типа.
 inline std::ostream& operator<<(std::ostream& out, const BaseColumn& col) {
     return out << col.Describe();
 }
