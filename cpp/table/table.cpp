@@ -2,7 +2,7 @@
 #include "../lab.hpp"
 #include "table_calculator.hpp"
 #include "../validation.hpp"
-#include "exceptions.hpp"
+#include "../exceptions.hpp"
 
 #include <algorithm>
 #include <utility>

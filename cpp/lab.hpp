@@ -1,6 +1,6 @@
 #pragma once
 
-#include "table.hpp"
+#include "table/table.hpp"
 
 namespace lab_comps {
 

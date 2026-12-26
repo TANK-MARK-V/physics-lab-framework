@@ -1,8 +1,8 @@
 #pragma once
 
-#include "formula.hpp"
-#include "lab.hpp"
-#include "table.hpp"
+#include "../formula.hpp"
+#include "../lab.hpp"
+#include "../table/table.hpp"
 
 #include <exception>
 #include <string>
