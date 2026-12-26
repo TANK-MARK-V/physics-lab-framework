@@ -1,4 +1,5 @@
 #include "lab_master.hpp"
+#include "console_lab_view.hpp"
 
 #include "console.hpp"
 
