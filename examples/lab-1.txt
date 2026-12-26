@@ -1,0 +1,22 @@
+PHYSICS_LAB 1
+name "Движение тележки"
+description "Тележка движется равномерно. Масса m задана в килограммах. Найдите скорость и кинетическую энергию."
+state working
+constants 1
+constant m 0.4
+formulas 2
+formula 1 "s / t"
+formula 2 "m * v^2 / 2"
+tables 1
+table "Прямолинейное движение" 3 working
+constants 0
+columns 4
+constant "Путь, м" s 1
+data 3 1 2 3
+input "Время, с" t 2
+data 3 2 2.5 3
+formula "Скорость, м/с" v 3 1
+data 0
+formula "Энергия, Дж" E 3 2
+data 0
+end
