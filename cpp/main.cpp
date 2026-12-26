@@ -1,4 +1,4 @@
-#include "console.hpp"
+#include "lab_master/console_lab_master.hpp"
 #include <iostream>
 
 #ifdef _WIN32

@@ -2,8 +2,6 @@
 
 #include "lab_master.hpp"
 
-#include <string>
-#include <vector>
 
 namespace lab_comps {
 

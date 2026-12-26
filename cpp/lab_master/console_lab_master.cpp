@@ -10,12 +10,7 @@
 #include <locale>
 #include <sstream>
 #include <stdexcept>
-#ifdef _WIN32
-#ifndef NOMINMAX
-#define NOMINMAX
-#endif
-#include <windows.h>
-#endif
+
 
 namespace lab_comps {
 using namespace lab_comps::console;
